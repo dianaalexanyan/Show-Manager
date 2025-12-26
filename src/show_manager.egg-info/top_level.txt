@@ -1,0 +1,2 @@
+manual_menu
+show_manager
