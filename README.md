@@ -2,7 +2,7 @@
 
 # Show manager
 
-[![tests](https://img.shields.io/github/actions/workflow/status/dianaalexanyan/show-manager/tests.yml?style=flat-square&label=tests)](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-a33a08?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-a33a08?style=flat-square&logo=fastapi&logoColor=white) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-a33a08?style=flat-square&logo=sqlalchemy&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-a33a08?style=flat-square&logo=sqlite&logoColor=white) ![pytest](https://img.shields.io/badge/pytest-a33a08?style=flat-square&logo=pytest&logoColor=white)
+[![tests](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml) ![Python](docs/badges/python-a33a08.svg) ![FastAPI](docs/badges/fastapi-a33a08.svg) ![SQLAlchemy](docs/badges/sqlalchemy-a33a08.svg) ![SQLite](docs/badges/sqlite-a33a08.svg) ![pytest](docs/badges/pytest-a33a08.svg)
 
 A REST API and a text menu for keeping track of shows: what to watch, what you have watched and how you rated it. It also suggests shows from the genres you watch.
 
