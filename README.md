@@ -13,10 +13,8 @@ Built with Python, FastAPI, SQLAlchemy and SQLite.
 - **Keeps a library of shows** with genre, length and rating
 - **Gives each user a watchlist.** When you mark a show as watched and rate it, it leaves the list
 - **Suggests what to watch next** from the genres you have already watched
-- **Counts your history:** shows watched, total minutes and favorite genres
+- **Counts your history:** shows watched, total minutes and how many from each genre
 - **Works two ways:** through the API or a text menu in the terminal, with the same data
-
-I built it to practice designing an API properly: the rules live in one place, incoming data is checked, and tests cover the main actions.
 
 ## Run it
 
