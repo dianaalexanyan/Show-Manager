@@ -1,4 +1,0 @@
-[console_scripts]
-show-manager-api = show_manager.api:run
-show-manager-init = show_manager.initializer:main
-show-manager-menu = manual_menu.main:main
