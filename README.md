@@ -2,7 +2,7 @@
 
 # Show manager
 
-[![tests](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml) ![Python](docs/badges/python-a33a08.svg) ![FastAPI](docs/badges/fastapi-a33a08.svg) ![SQLAlchemy](docs/badges/sqlalchemy-a33a08.svg) ![SQLite](docs/badges/sqlite-a33a08.svg) ![pytest](docs/badges/pytest-a33a08.svg)
+[![tests](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml) ![Python](docs/badges/python-59636e.svg) ![FastAPI](docs/badges/fastapi-59636e.svg) ![SQLAlchemy](docs/badges/sqlalchemy-59636e.svg) ![SQLite](docs/badges/sqlite-59636e.svg) ![pytest](docs/badges/pytest-59636e.svg)
 
 A REST API and a text menu for keeping track of shows: what to watch, what you have watched and how you rated it. It also suggests shows from the genres you watch.
 
