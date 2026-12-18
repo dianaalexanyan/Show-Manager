@@ -1,6 +1,8 @@
+![Show manager: a REST API and text menu for what to watch next](docs/banner.png)
+
 # Show manager
 
-[![tests](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml)
+[![tests](https://img.shields.io/github/actions/workflow/status/dianaalexanyan/show-manager/tests.yml?style=flat-square&label=tests)](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-a33a08?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-a33a08?style=flat-square&logo=fastapi&logoColor=white) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-a33a08?style=flat-square&logo=sqlalchemy&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-a33a08?style=flat-square&logo=sqlite&logoColor=white) ![pytest](https://img.shields.io/badge/pytest-a33a08?style=flat-square&logo=pytest&logoColor=white)
 
 A REST API and a text menu for keeping track of shows: what to watch, what you have watched and how you rated it. It also suggests shows from the genres you watch.
 
@@ -22,6 +24,10 @@ Prefer the terminal? `show-manager-menu` opens a text menu that uses the same da
 Data is saved in `data/show_manager.db`. Set `SHOW_MANAGER_DB_DIR` to use another folder.
 
 ## API
+
+Open `/docs` to see every endpoint and try it in the browser.
+
+![The interactive API page](docs/api.png)
 
 | What | Endpoints |
 |---|---|
