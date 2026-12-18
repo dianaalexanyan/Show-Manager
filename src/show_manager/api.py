@@ -34,7 +34,7 @@ def create_app() -> FastAPI:
     @app.post("/shows", response_model=ShowOut, status_code=201)
     def create_show(payload: ShowCreate, service: ShowManagerService = Depends(get_service)):
         try:
-            show = service.create_show(**payload.dict())
+            show = service.create_show(**payload.model_dump())
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         return show
@@ -55,7 +55,7 @@ def create_app() -> FastAPI:
         show_id: int, payload: ShowUpdate, service: ShowManagerService = Depends(get_service)
     ):
         try:
-            show = service.update_show(show_id, **payload.dict(exclude_unset=True))
+            show = service.update_show(show_id, **payload.model_dump(exclude_unset=True))
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         if not show:
@@ -92,7 +92,7 @@ def create_app() -> FastAPI:
         user_id: int, payload: UserUpdate, service: ShowManagerService = Depends(get_service)
     ):
         try:
-            user = service.update_user(user_id, **payload.dict(exclude_unset=True))
+            user = service.update_user(user_id, **payload.model_dump(exclude_unset=True))
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         if not user:
@@ -151,7 +151,7 @@ def create_app() -> FastAPI:
 
 
 def run():
-    uvicorn.run("show_manager.api:create_app", factory=True, host="0.0.0.0", port=8000)
+    uvicorn.run("show_manager.api:create_app", factory=True, host="127.0.0.1", port=8000)
 
 
 app = create_app()

@@ -69,9 +69,13 @@ class ShowManagerService:
 
     def delete_user(self, user_id: int) -> bool:
         with self._session() as session:
-            result = session.execute(delete(User).where(User.id == user_id))
+            user = session.get(User, user_id)
+            if not user:
+                return False
+            # Delete through the session so the watchlist and history go too.
+            session.delete(user)
             session.commit()
-            return result.rowcount > 0
+            return True
 
     # --- Show CRUD ---
     def create_show(self, title: str, genre: str, duration: int, rating: float) -> Show:
@@ -134,9 +138,13 @@ class ShowManagerService:
 
     def delete_show(self, show_id: int) -> bool:
         with self._session() as session:
-            result = session.execute(delete(Show).where(Show.id == show_id))
+            show = session.get(Show, show_id)
+            if not show:
+                return False
+            # Delete through the session so the watchlist and history go too.
+            session.delete(show)
             session.commit()
-            return result.rowcount > 0
+            return True
 
     # --- Watchlist and watched operations ---
     def add_to_watchlist(self, user_id: int, show_id: int) -> bool:

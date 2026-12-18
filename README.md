@@ -1,64 +1,50 @@
-## Show Manager
-Packaged show manager with one SQLite database, a FastAPI API, and the original text menu sharing the same data. Seeding uses multithreading (I/O-bound JSON load) and multiprocessing (CPU-bound dummy data generation).
+# Show manager
 
-## Full workflow (from zero to running)
-1) Install the package (works the same for PyPI/TestPyPI/local builds):
-```bash
-python -m pip install -e .
-```
-If you want to install directly from TestPyPI, see the project page at https://test.pypi.org/project/show-manager/ and install with:
-```bash
-pip install -i https://test.pypi.org/simple/ show-manager
-```
+[![tests](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/dianaalexanyan/show-manager/actions/workflows/tests.yml)
 
-2) Run the API server (uses the same SQLite DB):
-- Using the provided entrypoint (recommended):
-  ```bash
-  show-manager-api
-  ```
-Open http://localhost:8000/docs for interactive API docs and quick testing (all endpoints listed).
+A REST API and a text menu for keeping track of shows: what to watch, what you have watched and how you rated it. It also suggests shows from the genres you watch.
 
-3) Use the original text menu (also uses the same DB):
+Built with Python, FastAPI, SQLAlchemy and SQLite.
 
-This is handy for manual testing or a CLI-only workflow.
-You can also run the copy under `manual_menu`:
+## Run it
+
 ```bash
-python -m manual_menu.main
-```
-Or use the packaged entrypoint:
-```bash
-show-manager-menu
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+
+show-manager-init                # optional: fill the database with sample shows
+show-manager-api                 # http://127.0.0.1:8000/docs
 ```
 
-## Using the FastAPI endpoints
-- Shows: `POST /shows`, `GET /shows`, `GET/PATCH/DELETE /shows/{id}`
-- Users: `POST /users`, `GET /users`, `GET/PATCH/DELETE /users/{id}`
-- Watchlist: `POST /users/{user_id}/watchlist/{show_id}`, `GET /users/{user_id}/watchlist`
-- Watched: `POST /users/{user_id}/watched/{show_id}?rating=9.0`
-- Extras: `GET /users/{user_id}/stats`, `GET /users/{user_id}/recommendations`
+Prefer the terminal? `show-manager-menu` opens a text menu that uses the same database.
 
-Quick cURL example:
+Data is saved in `data/show_manager.db`. Set `SHOW_MANAGER_DB_DIR` to use another folder.
+
+## API
+
+| What | Endpoints |
+|---|---|
+| Shows | `GET, POST /shows` and `GET, PATCH, DELETE /shows/{id}` |
+| Users | `GET, POST /users` and `GET, PATCH, DELETE /users/{id}` |
+| Watchlist | `GET /users/{id}/watchlist`, `POST /users/{id}/watchlist/{show_id}` |
+| Watched | `GET /users/{id}/watched`, `POST /users/{id}/watched/{show_id}?rating=9` |
+| Suggestions and stats | `GET /users/{id}/recommendations`, `GET /users/{id}/stats` |
+
 ```bash
-curl -X POST http://localhost:8000/shows -H "content-type: application/json" \
-     -d '{"title": "Interstellar", "genre": "adventure", "duration": 169, "rating": 8.7}'
+curl -X POST http://127.0.0.1:8000/shows -H "content-type: application/json" \
+  -d '{"title": "Interstellar", "genre": "adventure", "duration": 169, "rating": 8.7}'
 ```
 
-## Package layout (where to look)
-- `src/show_manager/database.py` — SQLite engine/session and defaults.
-- `src/show_manager/models.py` — ORM models for shows, users, watchlists, watched.
-- `src/show_manager/service.py` — Python API with CRUD + recommendations/stats.
-- `src/show_manager/api.py` — FastAPI app; entry script `show-manager-api`.
-- `src/show_manager/initializer.py` — concurrent seeding CLI; entry script `show-manager-init`.
-- `src/show_manager/classes.py` — compatibility layer used by `main.py` text menu.
+## Code
 
-## Build/install for distribution
-```bash
-python -m pip install --upgrade build
-python -m build
-python -m pip install dist/show_manager-0.1.0-py3-none-any.whl
-```
+| File | Job |
+|---|---|
+| `api.py` | HTTP endpoints |
+| `service.py` | Rules and database queries, shared by the API and the menu |
+| `models.py`, `schemas.py` | Database tables, and checks on incoming data |
+| `initializer.py` | Sample data, made with threads and processes |
 
-## Concurrency notes
-- Multiprocessing (CPU-bound): synthetic shows are generated with `ProcessPoolExecutor`.
-- Multithreading (I/O-bound): extra shows are loaded via `_load_threaded_shows` using `ThreadPoolExecutor` (simulated I/O fetch).
-- You can exercise both by running the initializer: `show-manager-init init-db --generated-shows N` (or `show-manager-init --generated-shows N`).
+Run the tests with `pytest`.
+
+There is no sign-in, so run it on your own computer only.
